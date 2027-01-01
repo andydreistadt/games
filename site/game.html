@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/games/site.css">
+<script type="module" src="/games/site.js"></script>
+</head>
+<body data-page="game">
+<main>
+<p><a href="/games/">All games</a></p>
+<p id="trouble" hidden>This game's page didn't load. Check your connection, then reload the page.</p>
+<div id="game" hidden>
+<h1 id="name"></h1>
+<p id="line"></p>
+<img id="picture" alt="">
+<p id="version" class="quiet"></p>
+<p class="buttons"><a id="play" class="button main">Play</a> <a id="to-app" class="button" href="#android" hidden>Get the Android app</a></p>
+
+<section>
+<h2>Add it to your home screen</h2>
+<p>The web version can be installed like an app. Open it once while you're online, and after that it plays with no connection.</p>
+<ul>
+<li><b>Android phone:</b> open the game in Chrome, then choose Add to Home screen from the three-dot menu.</li>
+<li><b>iPhone or iPad:</b> open the game in Safari, tap Share, then Add to Home Screen.</li>
+<li><b>Chromebook or computer:</b> open the game in Chrome, then click the install icon at the right end of the address bar.</li>
+</ul>
+</section>
+
+<section id="android" hidden>
+<h2>Android app</h2>
+<p><a id="app" class="button main" download>Download the app</a> <span id="size" class="quiet"></span></p>
+
+<h3>Install it on a phone</h3>
+<ol>
+<li>Tap Download. If your browser says the file might be harmful, choose Download anyway. It says that about every app that isn't from the Play Store.</li>
+<li>Open the file when it has finished.</li>
+<li>If Android says your browser can't install apps, tap Settings, turn on Allow from this source, then go back.</li>
+<li>Tap Install.</li>
+</ol>
+
+<h3>Update it</h3>
+<p>The game tells you on its start screen when there's a new version. Tap that line, or download the app here again, and install it over the old one. Your settings stay.</p>
+
+<h3>If Android says the developer isn't verified</h3>
+<p>During 2027, Google is starting to block apps that don't come from the Play Store unless the phone has been approved. Ask whoever sent you this link to approve yours. The web version always works.</p>
+
+<h3>Install it on a Chromebook</h3>
+<p>The web version is the easy way, and plays the same. To use the Android app instead, the Chromebook has to allow Linux, which school and work ones often don't.</p>
+<ol>
+<li>In the Chromebook's settings, find Linux development environment and turn it on.</li>
+<li>In the Linux settings, choose Develop Android apps and turn on ADB debugging. The Chromebook restarts.</li>
+<li>Download the app, then move it to Linux files in the Files app.</li>
+<li>Open the Terminal app, choose Linux, and run these lines. Allow the connection if the Chromebook asks.</li>
+</ol>
+<pre><code>sudo apt install adb
+adb connect arc
+adb install <span id="file"></span></code></pre>
+</section>
+
+<section id="changes" hidden>
+<h2>What's changed</h2>
+<div id="versions"></div>
+</section>
+</div>
+</main>
+</body>
+</html>
