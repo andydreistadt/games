@@ -1,0 +1,37 @@
+{
+  "versions": [
+    {
+      "version": "0.3.0",
+      "date": "2027-01-01",
+      "title": "Play it anywhere",
+      "changes": [
+        "Play in a browser, or install the Android app.",
+        "Add the web version to your home screen, and it plays with no connection.",
+        "The game tells you when there's a new version.",
+        "Tap the version number to see what's changed."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2027-01-01",
+      "title": "The desk",
+      "changes": [
+        "A new look: everything is drawn and cut out of paper.",
+        "Three new enemies: dust bunnies that slow you down, paper clips in chains, and staples that shoot.",
+        "Thumb tacks drop onto the board. Watch for the red target.",
+        "Tougher fights, with more on the board at once.",
+        "New sliders for how often each thing turns up."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-31",
+      "title": "One board",
+      "changes": [
+        "Tilt the board, dodge the holes, and survive until the exit opens.",
+        "Then the maze builds itself in your way.",
+        "Play by keyboard or by touch."
+      ]
+    }
+  ]
+}

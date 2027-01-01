@@ -1,0 +1,11 @@
+{
+  "name": "The Only Way Is Down",
+  "line": "Tilt the desk to roll the ball, fight off what lives there, and drop through the exit before the maze walls you in.",
+  "version": "0.3.0",
+  "code": 300,
+  "date": "2027-01-01",
+  "picture": "picture.png",
+  "play": "play/",
+  "changelog": "changelog.json",
+  "app": "app/only-way-is-down.apk"
+}
