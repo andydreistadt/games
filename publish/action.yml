@@ -1,0 +1,36 @@
+name: Publish a game
+description: Puts one game's folder on the games site.
+inputs:
+  game:
+    description: The game's folder on the site, such as only-way-is-down
+    required: true
+  folder:
+    description: The built files, with game.json at the top and the web version in play/
+    required: true
+  preview:
+    description: "true puts it under preview/, which the front page doesn't list"
+    default: "false"
+  deploy_key:
+    description: A deploy key with write access to the games repo
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GAME: ${{ inputs.game }}
+        FOLDER: ${{ inputs.folder }}
+        PREVIEW: ${{ inputs.preview }}
+        DEPLOY_KEY: ${{ inputs.deploy_key }}
+        REMOTE: git@github.com:andydreistadt/games.git
+      run: |
+        keys="$(mktemp -d)"
+        trap 'rm -rf "$keys"' EXIT
+        (umask 077; printf '%s\n' "$DEPLOY_KEY" > "$keys/key")
+        unset DEPLOY_KEY
+        # GitHub's own key, from https://api.github.com/meta, so we know who we're talking to.
+        echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$keys/known_hosts"
+        export GIT_SSH_COMMAND="ssh -i $keys/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$keys/known_hosts -o StrictHostKeyChecking=yes"
+        arguments=()
+        [[ "$PREVIEW" != true ]] || arguments+=(--preview)
+        "$GITHUB_ACTION_PATH/publish.sh" game "$GAME" "$FOLDER" "${arguments[@]}"
